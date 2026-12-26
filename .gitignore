@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Originals: large, unused by the page, and some still to be confirmed
+public/img/Fotos de juli/
+public/logo2.png
