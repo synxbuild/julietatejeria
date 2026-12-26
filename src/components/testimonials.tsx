@@ -9,13 +9,13 @@ type Video = (typeof proofTwo.videos)[number];
 const clamp = (n: number) => Math.min(94, Math.max(6, n));
 
 /**
- * Before/after viewer. Scrolling moves the line from "before" to "after"; the mouse, a finger
- * or the arrow keys take over from there.
+ * Before/after viewer. Scrolling moves the line from "before" to "after"; the mouse, a sideways
+ * drag or the arrow keys take over from there. A finger that only scrolls the page never moves the line.
  */
 function Viewer({ item, index }: { item: Case; index: number }) {
   const box = useRef<HTMLDivElement>(null);
   const range = useRef<HTMLInputElement>(null);
-  const pos = useRef({ now: 50, goal: 50, frame: 0, held: false });
+  const pos = useRef({ now: 50, goal: 50, frame: 0, held: false, drag: false, from: 0 });
 
   const move = useCallback((goal: number) => {
     const p = pos.current;
@@ -25,7 +25,7 @@ function Viewer({ item, index }: { item: Case; index: number }) {
       p.now += (p.goal - p.now) * 0.2;
       const done = Math.abs(p.goal - p.now) < 0.2;
       if (done) p.now = p.goal;
-      box.current?.style.setProperty("--pos", `${p.now}%`);
+      box.current?.style.setProperty("--p", String(p.now));
       if (range.current) range.current.value = String(Math.round(p.now));
       p.frame = done ? 0 : requestAnimationFrame(step);
     };
@@ -37,11 +37,11 @@ function Viewer({ item, index }: { item: Case; index: number }) {
     const p = pos.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const onScroll = () => {
-      if (p.held) return;
       const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
+      if (r.bottom < 0 || r.top > innerHeight) { p.held = false; return; }
+      if (p.held) return;
       const seen = (innerHeight - r.top) / (innerHeight + r.height);
-      move(Math.min(85, Math.max(15, 85 - ((seen - 0.32 - index * 0.035) / 0.4) * 70)));
+      move(Math.min(85, Math.max(15, 85 - ((seen - 0.28 - index * 0.03) / 0.26) * 70)));
     };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
@@ -49,22 +49,32 @@ function Viewer({ item, index }: { item: Case; index: number }) {
   }, [index, move]);
 
   const follow = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" && !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    pos.current.held = true;
+    const p = pos.current;
+    if (e.pointerType !== "mouse" && !p.drag && e.type === "pointermove" && Math.abs(e.clientX - p.from) < 8) return;
+    p.held = p.drag = true;
     const r = e.currentTarget.getBoundingClientRect();
     move(((e.clientX - r.left) / r.width) * 100);
   };
 
   return (
     <div className="viewer" ref={box} onPointerMove={follow}
-      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); follow(e); }}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        Object.assign(pos.current, { from: e.clientX, drag: false });
+        if (e.pointerType === "mouse") follow(e);
+      }}
+      onPointerUp={follow}
       onPointerLeave={(e) => { if (e.pointerType === "mouse") pos.current.held = false; }}>
       {/* eslint-disable @next/next/no-img-element */}
-      <img src={`/testimonios/${item.id}-antes.webp`} alt={`${item.name}, antes`} width={640} height={800} draggable={false} loading="lazy" />
-      <img className="after" src={`/testimonios/${item.id}-despues.webp`} alt={`${item.name}, después`} width={640} height={800} draggable={false} loading="lazy" />
+      <div className="side">
+        <img src={`/testimonios/${item.id}-antes.webp`} alt={`${item.name}, antes`} width={640} height={800} draggable={false} loading="lazy" />
+        <span className="tag">Antes</span>
+      </div>
+      <div className="side side-after">
+        <img src={`/testimonios/${item.id}-despues.webp`} alt={`${item.name}, después`} width={640} height={800} draggable={false} loading="lazy" />
+        <span className="tag tag-after">Después</span>
+      </div>
       {/* eslint-enable @next/next/no-img-element */}
-      <span className="tag">Antes</span>
-      <span className="tag tag-after">Después</span>
       <input ref={range} type="range" min={6} max={94} defaultValue={50} aria-label={`Comparar el antes y el después de ${item.name}`}
         onChange={(e) => { pos.current.held = true; move(Number(e.target.value)); }} />
       <i className="handle" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m12 10-6 6 6 6M20 10l6 6-6 6" /></svg></i>
