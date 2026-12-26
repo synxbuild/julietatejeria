@@ -499,6 +499,8 @@ main > .end { background: var(--action); color: var(--paper); text-align: center
   .btn-main { padding-inline: 18px 6px; }
   .btn-stub { padding: 0 16px 0 14px; }
   .btn-stub::after { display: none; }
+  .week { padding: 10px 6px; }
+  .week small { font-size: .625rem; white-space: nowrap; }
 }
 @media (min-width: 700px) {
   .clips { grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -509,6 +511,19 @@ main > .end { background: var(--action); color: var(--paper); text-align: center
   .bio-card { grid-template-columns: 1fr 1.1fr; align-items: center; }
   .bio-photo { aspect-ratio: 1080 / 1420; }
   .bio-text { margin: 32px 32px 32px -48px; padding: 44px 40px; }
+}
+/* Single column: logo, then Juli, then the promise. The week card covers the edge where her photo ends */
+@media (max-width: 979px) {
+  main > .hero { padding-bottom: 44px; }
+  .hero-copy { display: contents; }
+  .hero-copy > * { position: relative; z-index: 4; order: 2; }
+  .hero-copy > .lockup { order: 0; margin-bottom: 14px; }
+  .hero-copy > .btn { justify-self: start; }
+  .hero-stage { order: 1; height: 440px; margin: 0 0 30px; }
+  .juli { top: 0; bottom: auto; height: 500px; clip-path: inset(0 0 116px); }
+  .week { bottom: 0; background: var(--paper); }
+  .f-hero-1 { bottom: 88px; }
+  .f-hero-3 { bottom: 98px; }
 }
 @media (min-width: 980px) {
   body { font-size: 1.125rem; }
