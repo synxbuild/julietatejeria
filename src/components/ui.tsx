@@ -25,12 +25,14 @@ export function Seal({ className = "" }: { className?: string }) {
   return <span className={`seal ${className}`}>{event.name}</span>;
 }
 
-/** Ticket with a tear-off stub. Sends to the offer block; only the offer and closing buttons go to the checkout. */
-export function BuyButton({ children, checkout = false, light = false }: { children: React.ReactNode; checkout?: boolean; light?: boolean }) {
+const [currency, value] = event.price.split(" ");
+/** Ticket with a tear-off stub. Sends to the offer block, or to the payment with `checkout`. `cta` names the button in the reports; `stub` replaces the price. */
+export function BuyButton({ children, cta, stub = event.price, checkout = false, light = false }: { children: React.ReactNode; cta: string; stub?: string; checkout?: boolean; light?: boolean }) {
+  const pay = checkout && event.checkoutUrl;
   return (
-    <a className={`btn${light ? " btn-light" : ""}`} href={checkout && event.checkoutUrl ? event.checkoutUrl : "#inscripcion"}>
+    <a className={`btn${light ? " btn-light" : ""}`} href={pay || "#inscripcion"} data-cta-id={cta} {...(pay && { "data-track": "checkout", "data-value": value, "data-currency": currency })}>
       <span className="btn-main"><small aria-hidden="true">Entrada · {event.name}</small>{children}</span>
-      <b className="btn-stub">{event.price}</b>
+      <b className="btn-stub">{stub}</b>
     </a>
   );
 }

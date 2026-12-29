@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { faq } from "@/content";
+import type { Faq as Item } from "@/content";
 import { Pending } from "./ui";
 
 /** Questions that open and close by easing their height. */
-export function Faq({ items }: { items: typeof faq }) {
+export function Faq({ items }: { items: Item[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div>

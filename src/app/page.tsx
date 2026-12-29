@@ -15,7 +15,7 @@ const [currency, amount] = event.price.split(" ");
 export default function Page() {
   return (
     <>
-      <main>
+      <main data-landing="organica">
         <section className="hero" data-has-buy>
           <div className="room" aria-hidden="true" />
           <div className="wrap hero-grid">
@@ -24,7 +24,7 @@ export default function Page() {
               <h1>{hero.title} <Selection>{hero.titleFocus}</Selection></h1>
               <p className="lead">{hero.lead}</p>
               <ul className="badges">{hero.badges.map((b) => <li key={b.text}><Icon name={b.icon} />{b.text}</li>)}</ul>
-              <BuyButton>{hero.cta}</BuyButton>
+              <BuyButton cta="hero">{hero.cta}</BuyButton>
             </div>
             <div className="hero-stage">
               <Wordmark className="word-giant" />
@@ -128,7 +128,7 @@ export default function Page() {
                   <p className="price-facts"><span><Icon name="calendar" />{event.dates}</span><span><Icon name="screen" />100% online</span></p>
                 </div>
                 {event.spots && <p>{event.spots}</p>}
-                <BuyButton checkout>{offer.cta}</BuyButton>
+                <BuyButton cta="precio" checkout>{offer.cta}</BuyButton>
               </div>
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function Page() {
           <div className="wrap">
             <h2><Accent>{closing.title}</Accent></h2>
             <p>{closing.text}</p>
-            <BuyButton checkout light>{closing.cta}</BuyButton>
+            <BuyButton cta="cierre" checkout light>{closing.cta}</BuyButton>
           </div>
           <Float name="berry-2" className="f-end-1" />
           <Float name="cherry" className="f-end-2 still" />

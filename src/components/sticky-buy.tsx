@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { BuyButton } from "./ui";
 
 /** Mobile buy bar: hidden while the hero, the offer or the closing button is on screen. */
-export function StickyBuy({ label }: { label: string }) {
+export function StickyBuy({ label, checkout }: { label: string; checkout?: boolean }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -17,5 +17,5 @@ export function StickyBuy({ label }: { label: string }) {
     return () => io.disconnect();
   }, []);
 
-  return <div className="sticky" data-show={show} inert={!show}><BuyButton>{label}</BuyButton></div>;
+  return <div className="sticky" data-show={show} inert={!show}><BuyButton cta="barra-fija" checkout={checkout}>{label}</BuyButton></div>;
 }

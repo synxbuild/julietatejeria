@@ -115,7 +115,8 @@ export const bio = {
   ],
 };
 
-export const faq: { q: string; a?: string; pending?: string }[] = [
+export type Faq = { q: string; a?: string; pending?: string };
+export const faq: Faq[] = [
   { q: "¿Qué pasa si no puedo conectarme en vivo?", pending: "si el webinar queda grabado y por cuánto tiempo" },
   { q: "¿Necesito gimnasio?", a: "No. La rutina es de 10 minutos y la haces en tu casa." },
   { q: "¿Cuánto tiempo por día?", a: "El movimiento son 10 minutos.", pending: "minutos totales por día y duración del webinar" },
