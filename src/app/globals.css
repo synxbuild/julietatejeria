@@ -122,7 +122,7 @@ main > .hero { padding: 24px 0 0; overflow: clip; }
 @keyframes draw { from { clip-path: inset(-6px 100% 100% -6px); } to { clip-path: inset(-6px); } }
 @keyframes follow { from { translate: 0 0; } }
 @keyframes pull { 0%, 10%, 40%, 100% { transform: none; } 25% { transform: scale(1.025, 1.14); } }
-@keyframes work { 0%, 10%, 40% { translate: 100% 100%; } 25% { translate: 102.5% 114%; } 55% { translate: 58% 112%; } 70%, 74% { translate: 6% 106%; } 90%, 100% { translate: 100% 100%; } }
+@keyframes work { 0%, 10%, 40% { translate: 100% 100%; } 25% { translate: 102.5% 114%; } 55% { translate: 58% 112%; } 70%, 74% { translate: 24% 106%; } 90%, 100% { translate: 100% 100%; } }
 .hero-copy { position: relative; z-index: 4; }
 .lead { margin: 46px 0 22px; max-width: 29em; font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
