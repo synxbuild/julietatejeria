@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { Fragment } from "react";
-import { OfferMockup, WeekCard } from "@/components/art";
+import { WeekCard } from "@/components/art";
 import { CyclePlate } from "@/components/cycle";
 import { DayArt } from "@/components/day-art";
 import { Faq } from "@/components/faq";
 import { InView } from "@/components/in-view";
+import { KitStack } from "@/components/kit-art";
 import { StickyBuy } from "@/components/sticky-buy";
 import { Transformations, VideoTestimonials } from "@/components/testimonials";
 import { Accent, Band, BuyButton, CrossedTapes, Float, Footer, Icon, Logo, Notch, Pending, Seal, Selection, Wordmark } from "@/components/ui";
@@ -104,7 +105,8 @@ export default function Page() {
                   <div className="day-text">
                     <h3>{d.title}</h3>
                     <p>{d.text}</p>
-                    {d.live && event.webinarTime && <p>{event.webinarTime}</p>}
+                    {d.live && event.liveTime && <p>{event.liveTime}</p>}
+                    <ul className="keeps">{d.gets.map((g) => <li key={g}>{g}</li>)}</ul>
                   </div>
                 </li>
               ))}
@@ -115,14 +117,17 @@ export default function Page() {
         <section className="offer" id="inscripcion" data-has-buy>
           <Notch from="paper" />
           <Wordmark className="word-giant" />
-          <div className="wrap offer-grid">
-            <OfferMockup />
-            <div className="price-card">
-              <div className="price-top">
-                <h2><Accent>{offer.title}</Accent></h2>
-                <ul>{offer.items.map((i) => <li key={i.title}><h3>{i.title}</h3><p>{i.text}</p></li>)}</ul>
+          <div className="wrap">
+            <h2><Accent>{offer.title}</Accent></h2>
+            <KitStack label={offer.items.map((i) => i.title).join(", ")} bonus={offer.bonus.label} />
+            <ul className="includes">{offer.items.map((i) => <li key={i.title}><small>{i.when}</small><h3>{i.title}</h3><p>{i.text}</p></li>)}</ul>
+            <div className="deal">
+              <div className="bonus">
+                <small>{offer.bonus.label}</small>
+                <h3><Accent>{offer.bonus.title}</Accent></h3>
+                <p>{offer.bonus.text}</p>
               </div>
-              <div className="ticket">
+              <div className="price-card">
                 <div className="price">
                   <p className="amount"><small>{currency}</small> {amount}</p>
                   <p className="price-facts"><span><Icon name="calendar" />{event.dates}</span><span><Icon name="screen" />100% online</span></p>
@@ -179,7 +184,7 @@ export default function Page() {
         </section>
       </main>
       <Footer />
-      <StickyBuy label={offer.cta} />
+      <StickyBuy><BuyButton cta="barra-fija">{offer.cta}</BuyButton></StickyBuy>
       <InView />
     </>
   );

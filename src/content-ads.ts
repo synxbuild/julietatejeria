@@ -2,130 +2,90 @@ import type { Faq } from "./content";
 
 /**
  * Copy of the Meta Ads versions. Rules for these pages: no before/after photos and no promises about weight.
+ * Short on purpose: one idea per tile, the grids and drawings do the rest.
  * Same markup as content.ts: *asterisks* set the italic accent, `pending` shows a visible "Falta" tag.
  */
 export const ads = {
   kicker: "Del 13 al 17 de enero de 2027",
-  badges: [
-    { icon: "screen", text: "Online con Juli Tejería, nutricionista" },
-    { icon: "calendar", text: "Clase en vivo el domingo 17" },
+  lead: "Un desafío online con Juli Tejería, nutricionista.",
+  gets: [
+    { icon: "page", text: "Guía de 5 días" },
+    { icon: "compass", text: "Mapa personal" },
+    { icon: "audio", text: "Audio guiado" },
+    { icon: "live", text: "En vivo con Juli" },
   ] as const,
+  cta: "Quiero mi entrada",
+  moments: {
+    hint: "Toca lo que más te pasa",
+    start: { day: "Miércoles", date: 13, reply: "Renuncias a la versión de ti que siempre vuelve a empezar." },
+    // In the order of the days: the selection plays through them by itself.
+    items: [
+      { icon: "cookie", text: "Comí algo que no tenía planeado", day: "Jueves", date: 14, reply: "Practicas otra forma de responderte cuando algo sale mal." },
+      { icon: "compass", text: "Copio lo que le sirve a otra", day: "Viernes", date: 15, reply: "Te llega un mapa hecho con tus datos, a tu medida." },
+      { icon: "heart", text: "Me da culpa dedicarme tiempo", day: "Sábado", date: 16, reply: "Haces una meditación guiada para soltar esa culpa." },
+      { icon: "calendar", text: "Se me complicó la semana", day: "Domingo", date: 17, reply: "Sales con un camino claro para sostenerlo todo el año." },
+    ] as const,
+  },
+  parts: { guide: "Guía de 5 días", map: "Tu mapa personal", meditation: "Meditación guiada", letters: "Ejercicios prácticos", routine: "Rutina de 10 minutos", live: "Encuentro en directo", workbook: "Tu game plan 2027" },
+  group: "Grupo de WhatsApp",
+  bonus: "Bonus extra",
+  liveDate: "Domingo 17",
+  steps: {
+    title: "Así de fácil",
+    items: [
+      { icon: "card", text: "Pagas tu entrada" },
+      { icon: "chat", text: "Entras al grupo de WhatsApp" },
+      { icon: "calendar", text: "El 13 empezamos" },
+    ] as const,
+  },
   // Darling's video stays out of the ads versions because it talks about kilos.
   proof: { title: "Lo que me cuentan *mis alumnas*", videoIds: ["carola", "viviana"] },
 };
 
+
 export const directa = {
-  hero: {
-    title: "Ya sabes cómo bajar de peso. En 5 días vas a aprender a",
-    titleFocus: "dejar de empezar de cero.",
-    lead: "En este desafío de 5 días, vamos a trabajar juntas en los pensamientos, emociones y hábitos que te hacen volver una y otra vez al mismo punto.",
-  },
-  cta: "Quiero sumarme al desafío",
-  tried: {
-    items: ["Dietas", "Nutricionistas", "Restricciones", "Entrenamientos"],
-    text: "Has intentado tantas cosas que probablemente ya sabes lo que tienes que hacer.",
-    closing: "Lo difícil es sostenerlo cuando la vida se complica.",
-  },
-  audience: {
-    title: "Es para ti si…",
-    items: [
-      "Empiezas con mucha motivación, pero en cuanto comes algo que no tenías planeado, sientes que fallaste.",
-      "Faltas un día al gimnasio y te cuesta retomar la rutina el resto de la semana.",
-      "Ya sabes qué hacer. Lo difícil es retomarlo cuando pierdes el ritmo.",
-    ],
-  },
-  kit: {
-    title: "Lo que vas a *tener a mano*",
-    items: [
-      { id: "guide", title: "Guía práctica", text: "Descubre en qué momento sueles dejar lo tuyo para después." },
-      { id: "routine", title: "Rutina conmigo", text: "Pon el video y entrena conmigo 10 minutos en casa." },
-      { id: "audio", title: "Audio guiado", text: "Escúchalo cuando empieces a pensar “ya lo arruiné”." },
-      { id: "roadmap", title: "Hoja de ruta personalizada", text: "Elige cómo retomar según lo que suele pasar en tu semana." },
-    ] as const,
-  },
+  description: "En este desafío de 5 días, vamos a trabajar juntas en los pensamientos, emociones y hábitos que te hacen volver una y otra vez al mismo punto.",
+  hero: { title: "Ya sabes cómo bajar de peso. En 5 días vas a aprender a", titleFocus: "dejar de empezar de cero.", photo: "cake" as const },
+  moments: "¿Qué te hace *empezar de cero?*",
   days: {
     title: "Así serán *los cinco días*",
     items: [
-      { day: "Mié", date: 13, title: "Detecta qué te hace dejar tu rutina." },
-      { day: "Jue", date: 14, title: "Practica cómo hablarte cuando algo no sale como esperabas." },
-      { day: "Vie", date: 15, title: "Decide cómo seguir después de comer algo que no habías planeado." },
-      { day: "Sáb", date: 16, title: "Entrena conmigo en casa." },
-      { day: "Dom", date: 17, title: "Clase en vivo conmigo para preparar tu próxima semana.", live: true },
+      { day: "Mié", date: 13, title: "Renuncia a empezar de cero" },
+      { day: "Jue", date: 14, title: "Cómo te hablas y cómo comes" },
+      { day: "Vie", date: 15, title: "Recibe tu mapa personal" },
+      { day: "Sáb", date: 16, title: "Suelta la culpa" },
+      { day: "Dom", date: 17, title: "Encuentro en directo conmigo", live: true },
     ],
   },
-  bio: {
-    title: "Soy Juli Tejería",
-    paragraphs: ["Soy nutricionista y mamá. Creé este desafío porque sé lo difícil que puede ser mantener una rutina cuando la semana se llena de imprevistos, incluso si sabes exactamente qué hacer."],
-  },
-  offer: {
-    title: "Del 13 al 17 de enero, *hagámoslo juntas*",
-    text: "Cinco días online y una clase en vivo conmigo el domingo 17.",
-    items: ["Guía práctica", "Rutina conmigo", "Audio guiado", "Hoja de ruta personalizada", "Clase en vivo del domingo 17"],
-  },
+  bio: { title: "Soy Juli Tejería", text: "Soy nutricionista y mamá. Sé lo difícil que puede ser mantener una rutina cuando la semana se llena de imprevistos.", photo: { src: "/juli/bio-pink.webp", alt: "Juli en una charla, con un conjunto rosa" } },
+  offer: { title: "Del 13 al 17 de enero, *hagámoslo juntas*" },
   faqTitle: "Antes de inscribirte",
   faq: [
-    { q: "¿Cuánto tiempo necesito al día?", a: "La rutina para entrenar conmigo dura 10 minutos.", pending: "minutos totales por día y duración de la clase del domingo" },
+    { q: "¿Cuánto tiempo necesito al día?", a: "La rutina dura 10 minutos y el encuentro del domingo, dos horas.", pending: "minutos por día de los ejercicios" },
     { q: "¿Lo puedo hacer desde mi casa?", a: "Sí. El desafío es online.", pending: "espacio y materiales para la rutina" },
-    { q: "¿Cómo recibo el acceso?", a: "Una vez confirmado tu pago, entras al grupo de WhatsApp del desafío. Ahí recibes las instrucciones." },
-    { q: "¿Y si no puedo conectarme el domingo?", pending: "hora y zona horaria de la clase, y si queda grabada" },
+    { q: "¿Y si no puedo conectarme el domingo?", pending: "hora y zona horaria del encuentro, y si queda grabado" },
   ] satisfies Faq[],
   closing: "Quiero que la próxima vez que cambien tus planes *sepas cómo seguir.*",
 };
 
 export const dolor = {
-  hero: {
-    title: "Tienes tiempo para todo el mundo. Estos 5 días",
-    titleFocus: "son para ti.",
-    lead: "La última dieta. Un desafío online de 5 días conmigo, Juli Tejería, para aprender a cuidarte incluso en las semanas más ocupadas.",
-    cta: "Ver el precio y sumarme",
-    stub: "5 días",
-  },
-  cta: "Quiero sumarme al desafío",
+  description: "La última dieta. Un desafío online de 5 días conmigo, Juli Tejería, para aprender a cuidarte incluso en las semanas más ocupadas.",
+  hero: { title: "Tienes tiempo para todo el mundo. Estos 5 días", titleFocus: "son para ti.", photo: "talk" as const, cta: "Ver qué incluye" },
   slip: {
     title: "¿Te resulta *familiar?*",
-    steps: [
-      { quote: "“Esta semana sí”.", text: "Te prometes reservar tiempo para ti." },
-      { quote: "“El lunes empecé muy bien”.", text: "Logras organizarte." },
-      { quote: "“Hoy no tuve tiempo”.", text: "Una reunión se alargó y ya no pudiste ir al gimnasio." },
-      { quote: "“Otra vez fallé”.", text: "Te frustras porque de verdad querías entrenar." },
-      { quote: "“Mejor vuelvo el lunes”.", text: "Y todavía es miércoles." },
-    ],
+    steps: ["“Esta semana sí”", "“El lunes empecé muy bien”", "“Hoy no tuve tiempo”", "“Otra vez fallé”", "“Mejor vuelvo el lunes”"],
+    last: "Y todavía es miércoles.",
   },
   others: {
     title: "Cuando tu tiempo termina siendo *para los demás*",
-    paragraphs: [
-      "Si tu hijo tiene una cita médica, buscas la manera de llevarlo. Si tienes una reunión, te organizas. Pero cuando llega el momento de entrenar, ¿qué tan fácil te resulta decir “lo hago después”?",
-      "Antes de pensar que te falta fuerza de voluntad, fíjate en cuántas veces cambias tus planes para atender las necesidades de los demás.",
-    ],
-    // Drawn from the text above
+    text: "¿Cuántas veces cambias tus planes para atender las necesidades de los demás?",
     agenda: ["Cita médica de tu hijo", "La reunión"],
     hers: { text: "Entrenar", note: "Después" },
   },
-  way: {
-    title: "Vamos a practicar *qué hacer justo ahí*",
-    text: "Durante cinco días vamos a identificar cuándo dejas tus planes para después, cómo te hablas cuando algo sale mal y qué puedes hacer para retomar tu rutina ese mismo día.",
-    ask: "Por ejemplo, si hoy no pudiste ir al gimnasio, ¿qué podrías hacer en casa con el tiempo que te queda?",
-  },
-  bio: {
-    title: "Soy Juli, *nutricionista y mamá*",
-    paragraphs: ["Tengo una empresa, una familia y muchas cosas que hacer. Quiero mostrarte cómo encontrar tiempo para ti sin tener que esperar a que todo lo demás esté resuelto."],
-  },
-  offer: {
-    title: "Tu entrada a *La última dieta*",
-    text: "Cinco días online del 13 al 17 de enero. Vamos a trabajar juntas tu relación con la comida, el entrenamiento y la forma en que te hablas.",
-    items: [
-      "Una guía para reconocer cuándo empiezas a dejarte para después.",
-      "Un audio para trabajar lo que te dices cuando sientes que fallaste.",
-      "Una rutina breve para seguir conmigo en casa.",
-      "Una clase en vivo el domingo 17 para planificar la próxima semana.",
-    ],
-  },
-  closing: {
-    title: "¿Cuánto llevas esperando *una semana más tranquila?*",
-    text: "A veces llega el domingo, miras todo lo que hiciste por los demás y te das cuenta de que lo único que quedó pendiente, otra vez, fue lo tuyo.",
-    last: "Esta semana, reservemos un momento para ti.",
-    cta: "Quiero sumarme",
-  },
+  moments: "Vamos a practicar *qué hacer justo ahí*",
+  bio: { title: "Soy Juli, *nutricionista y mamá*", text: "Tengo una empresa, una familia y muchas cosas que hacer. Quiero mostrarte cómo encontrar tiempo para ti.", photo: { src: "/juli/bio-office.webp", alt: "Juli trabajando con un café en la mano" } },
+  offer: { title: "Tu entrada a *La última dieta*" },
+  closing: { title: "¿Cuánto llevas esperando *una semana más tranquila?*", text: "Esta semana, reservemos un momento para ti." },
 };
 
 /** Page after an approved payment. */
@@ -133,5 +93,5 @@ export const thanks = {
   title: "Ya tienes *tu lugar*",
   lead: "Nos vemos del 13 al 17 de enero. Te queda un paso.",
   group: { title: "Entra al grupo de WhatsApp", text: "Ahí vas a recibir las instrucciones y todo lo del desafío.", cta: "Entrar al grupo" },
-  dates: { title: "Guarda las fechas", text: "Empezamos el miércoles 13 y cerramos con la clase en vivo del domingo 17." },
+  dates: { title: "Guarda las fechas", text: "Empezamos el miércoles 13 y cerramos con el encuentro en directo del domingo 17." },
 };

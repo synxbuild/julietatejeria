@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BuyButton } from "./ui";
 
-/** Mobile buy bar: hidden while the hero, the offer or the closing button is on screen. */
-export function StickyBuy({ label, checkout }: { label: string; checkout?: boolean }) {
+/** Mobile buy bar: hidden while another buy button, marked with data-has-buy, is on screen. */
+export function StickyBuy({ children }: { children: React.ReactNode }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -17,5 +16,5 @@ export function StickyBuy({ label, checkout }: { label: string; checkout?: boole
     return () => io.disconnect();
   }, []);
 
-  return <div className="sticky" data-show={show} inert={!show}><BuyButton cta="barra-fija" checkout={checkout}>{label}</BuyButton></div>;
+  return <div className="sticky" data-show={show} inert={!show}>{children}</div>;
 }

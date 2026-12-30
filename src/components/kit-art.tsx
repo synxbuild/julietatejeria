@@ -1,53 +1,96 @@
+/* eslint-disable @next/next/no-img-element */
 import { Wordmark } from "./ui";
-
-const BARS = [34, 58, 82, 46, 96, 62, 38, 74, 100, 54, 70, 42, 88, 56, 32, 66, 92, 48, 60, 36, 78, 50];
+import "./kit.css";
 
 function Guide() {
   return (
-    <div className="k-guide">
-      <i /><i />
-      <div className="k-page">
-        <Wordmark />
-        <b>Guía práctica</b>
-        <ul><li /><li /><li className="k-found" /><li /></ul>
+    <div className="kit kit-guide">
+      <ol>{[13, 14, 15, 16, 17].map((d) => <li key={d}>{d}</li>)}</ol>
+      <div><Wordmark /><b>Guía de 5 días</b><small>Ejercicios prácticos</small></div>
+    </div>
+  );
+}
+
+function PersonalMap() {
+  return (
+    <div className="kit kit-map">
+      <svg viewBox="0 0 272 192">
+        <path className="land" d="M0 120c40-26 70 4 108-10s46-52 92-50 54 24 72 14v118H0Z" />
+        <path className="land land-2" d="M0 160c52-22 84 8 128-6s70-34 144-18v56H0Z" />
+        <path className="route" d="M26 164c34-6 30-40 62-42s34 30 66 22 26-46 52-58" />
+        {[[26, 164], [88, 122], [154, 144]].map(([x, y]) => <circle key={x} className="stop" cx={x} cy={y} r="6" />)}
+        <g className="compass" transform="translate(214 74)"><circle r="40" /><path className="ticks" d="M0-32v7M0 25v7M-32 0h7M25 0h7" /><g className="needle"><path d="M0-25 8 0h-16Z" /><path d="M0 25-8 0H8Z" /></g><circle className="pin" r="4" /></g>
+      </svg>
+      <b>Tu mapa<br />personal</b>
+    </div>
+  );
+}
+
+function Meditation() {
+  return (
+    <div className="kit kit-phone">
+      <span className="breathing"><img src="/juli/avatar-2.webp" alt="" width={160} height={160} loading="lazy" /></span>
+      <b>Suelta la culpa</b>
+      <small>Meditación guiada</small>
+      <span className="track"><i /></span>
+      <i className="play-big" />
+    </div>
+  );
+}
+
+function Letters() {
+  return (
+    <div className="kit kit-letters">
+      <div><em>A la mujer que voy a ser</em></div>
+      <div>
+        <small>Carta de renuncia</small>
+        <em>Renuncio a volver a empezar</em>
+        <svg viewBox="0 0 110 40"><path d="M6 27C16 2 26 4 22 20S8 38 18 30s18-20 22-10-4 14 4 8 8-12 12-6 0 10 8 4 10-10 14-4 6 6 26-6" /></svg>
       </div>
     </div>
   );
 }
 
 function Routine() {
-  return <div className="k-video"><i className="play-big" /><b>10:00</b><span><i /></span></div>;
-}
-
-function Audio() {
-  const bars = BARS.map((h, i) => <i key={i} style={{ height: `${h}%` }} />);
   return (
-    <div className="k-audio">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/juli/avatar.webp" alt="" width={160} height={160} loading="lazy" />
-      <div><span>{bars}</span><span className="k-played">{bars}</span></div>
+    <div className="kit kit-tablet">
+      <img src="/juli/routine.webp" alt="" width={600} height={456} loading="lazy" />
+      <i className="play-big" /><b>10:00</b><span className="track"><i /></span>
     </div>
   );
 }
 
-/** The usual way gets blocked; the marker takes the other one and still arrives. */
-function Roadmap() {
-  const detour = "M28 130H92C126 130 118 66 152 66H214C248 66 240 130 274 130H300";
+function Live() {
   return (
-    <svg className="k-road" viewBox="0 0 330 190">
-      <path className="k-plain" d="M28 130H300" />
-      <path className="k-detour" d={detour} />
-      <g className="k-block"><circle cx="183" cy="130" r="17" /><path d="m176 123 14 14m0-14-14 14" /></g>
-      <circle className="k-stop" cx="28" cy="130" r="9" /><circle className="k-stop k-end" cx="300" cy="130" r="9" />
-      <text x="20" y="164">Lunes</text><text x="183" y="172" textAnchor="middle">Se complicó</text><text x="183" y="46" textAnchor="middle">Otra manera</text><text x="310" y="164" textAnchor="end">Sigues</text>
-      <circle className="k-walker" r="11" style={{ offsetPath: `path("${detour}")` }} />
-    </svg>
+    <div className="kit kit-laptop">
+      <div>
+        <ul>{[0, 1, 2].map((i) => <li key={i} />)}</ul>
+        <p><img src="/juli/webinar.webp" alt="" width={960} height={600} loading="lazy" /><small>En vivo</small></p>
+        <b>Encuentro en directo <em>con Juli</em></b>
+      </div>
+    </div>
   );
 }
 
-const ART = { guide: Guide, routine: Routine, audio: Audio, roadmap: Roadmap };
+function Workbook() {
+  return <div className="kit kit-book"><div><Wordmark /><b>2027</b><span>Tu game plan</span><small>Workbook</small></div></div>;
+}
 
-export function KitArt({ id }: { id: keyof typeof ART }) {
+const ART = { guide: Guide, map: PersonalMap, meditation: Meditation, letters: Letters, routine: Routine, live: Live, workbook: Workbook };
+export type KitId = keyof typeof ART;
+
+/** One piece, cropped in a tile. */
+export function KitArt({ id }: { id: KitId }) {
   const Art = ART[id];
   return <div className="k-art" data-view aria-hidden="true"><Art /></div>;
+}
+
+/** Everything she receives in one picture. */
+export function KitStack({ label, bonus }: { label: string; bonus: string }) {
+  return (
+    <div className="stack" data-view role="img" aria-label={label}>
+      {Object.entries(ART).map(([id, Art]) => <Art key={id} />)}
+      <strong aria-hidden="true">{bonus}</strong>
+    </div>
+  );
 }

@@ -7,14 +7,13 @@
 export const event = {
   name: "La última dieta",
   dates: "13 al 17 de enero",
-  // Still to be confirmed.
-  price: "USD 27",
+  price: "USD 33",
   checkoutUrl: null as string | null,
   vslUrl: null as string | null,
   // Only fill this in with a real limit.
   spots: null as string | null,
   // Not confirmed yet, so the page does not mention a time.
-  webinarTime: null as string | null,
+  liveTime: null as string | null,
 };
 
 export const hero = {
@@ -87,29 +86,36 @@ export const proofTwo = {
 
 export const days = {
   title: "Cinco días, *del miércoles al domingo*",
+  // `gets` is what she keeps from that day.
   items: [
-    { day: "Mié", date: 13, title: "Por qué siempre vuelves a empezar", text: "Repasas tu última semana y encuentras el momento exacto en que te dejas para después." },
-    { day: "Jue", date: 14, title: "Cómo te hablas", text: "Tomas esa frase que te dices cuando algo sale mal y practicas otra manera de responderte." },
-    { day: "Vie", date: 15, title: "Comer con más calma y menos culpa", text: "Aprendes a seguir con tu día después de comer algo que no tenías planeado." },
-    { day: "Sáb", date: 16, title: "10 minutos de movimiento", text: "Haces una rutina corta con Juli, en casa, que puedas sostener en una semana ocupada." },
-    { day: "Dom", date: 17, title: "Webinar en vivo con Juli", text: "Cierran juntas el reto y sales con un plan para el lunes, y otro por si el lunes se complica.", live: true },
+    { day: "Mié", date: 13, title: "Por qué vuelves a empezar", text: "Juli te cuenta su historia y, con un ejercicio práctico, renuncias a la versión de ti que siempre vuelve a empezar.", gets: ["Carta de renuncia", "Rutina de 10 min"] },
+    { day: "Jue", date: 14, title: "Cómo te hablas y cómo comes", text: "Descubres por qué comes cuando estás ansiosa o cansada, y practicas otra forma de responderte cuando algo sale mal.", gets: ["Ejercicio práctico"] },
+    { day: "Vie", date: 15, title: "Tu mapa personal", text: "Te llega un mapa hecho con tus datos, para que dejes de copiar lo que le sirve a otra persona y empieces a mirarte a ti.", gets: ["Mapa a tu medida"] },
+    { day: "Sáb", date: 16, title: "Suelta la culpa", text: "Una meditación guiada para soltar la culpa de cuidarte, y una carta a la mujer que vas a ser.", gets: ["Meditación", "Tu carta"] },
+    { day: "Dom", date: 17, title: "Encuentro en directo con Juli", text: "Dos horas en vivo para cerrar el reto. Sales con tu camino claro para sostenerlo el resto del año.", gets: ["2 horas en vivo", "Workbook"], live: true },
   ],
 };
 
 export const offer = {
   title: "Todo esto entra *en tu lugar*",
   items: [
-    { title: "Grupo del reto", text: "Los cinco días acompañada por Juli y por mujeres que están en lo mismo." },
-    { title: "Audios de Juli", text: "Para escucharla cuando aparezca el “ya lo arruiné”." },
-    { title: "Meditación con la coach", text: "Una práctica guiada para bajar la exigencia y volver a ti." },
-    { title: "Webinar en vivo", text: "El cierre del reto, el domingo 17 de enero." },
+    { when: "Los 5 días", title: "Guía de 5 días", text: "Un cuaderno con los ejercicios prácticos de cada día." },
+    { when: "Miércoles 13", title: "Carta de renuncia", text: "Para despedirte de la versión de ti que siempre vuelve a empezar." },
+    { when: "Viernes 15", title: "Mapa personal", text: "Hecho con tus datos, a tu medida." },
+    { when: "Sábado 16", title: "Meditación guiada", text: "Un audio para soltar la culpa de cuidarte." },
+    { when: "Sábado 16", title: "Carta a la mujer que vas a ser", text: "Un ejercicio para escribirle a la que ya no empieza de cero." },
+    { when: "En tu casa", title: "Rutina de 10 minutos", text: "Movimiento corto con Juli, sin gimnasio." },
+    { when: "Domingo 17", title: "Encuentro en directo", text: "Dos horas en vivo con Juli para cerrar el reto." },
+    { when: "Los 5 días", title: "Grupo de WhatsApp", text: "Con Juli y con mujeres que están en lo mismo." },
   ],
+  bonus: { label: "Bonus extra", title: "Tu *game plan* 2027", text: "Un workbook con el paso a paso para sostener lo que empezaste y no volver a caer en el ciclo." },
   cta: "Quiero mi lugar",
 };
 
 export const bio = {
   title: "Soy Juli Tejería, *nutricionista y mamá*",
   paragraphs: [
+    "Subí más de 20 kilos. Ahí comprendí lo que es estar del otro lado.",
     "Antes de tener a mi hijo me encantaba ir al gimnasio y ver cómo cada vez podía levantar más peso. Después de ser mamá, hasta encontrar un momento para mí se volvió difícil. Y eso que me dedico a esto.",
     "Por eso quiero que lo que hagamos juntas te sirva también en esos días.",
   ],
@@ -117,16 +123,16 @@ export const bio = {
 
 export type Faq = { q: string; a?: string; pending?: string };
 export const faq: Faq[] = [
-  { q: "¿Qué pasa si no puedo conectarme en vivo?", pending: "si el webinar queda grabado y por cuánto tiempo" },
+  { q: "¿Qué pasa si no puedo conectarme en vivo?", pending: "si el encuentro queda grabado y por cuánto tiempo" },
   { q: "¿Necesito gimnasio?", a: "No. La rutina es de 10 minutos y la haces en tu casa." },
-  { q: "¿Cuánto tiempo por día?", a: "El movimiento son 10 minutos.", pending: "minutos totales por día y duración del webinar" },
+  { q: "¿Cuánto tiempo por día?", a: "La rutina son 10 minutos y el encuentro del domingo dura dos horas.", pending: "minutos por día de los ejercicios" },
   { q: "¿Es una dieta?", a: "No vas a recibir un menú con cantidades. Vas a trabajar tu relación con la comida, con tu cuerpo y contigo misma." },
   { q: "¿Cómo recibo el acceso?", pending: "por dónde llega el acceso y en cuánto tiempo" },
 ];
 
 export const closing = {
-  title: "El lunes 18 *no empiezas de cero.*",
-  text: "Empiezas el miércoles 13, con Juli.",
+  title: "Que este sea *el último enero que empiezas de cero.*",
+  text: "Empezamos el miércoles 13.",
   cta: "Quiero romper el ciclo",
 };
 
@@ -138,7 +144,7 @@ export const terms: { title: string; lead: string; sections: { title: string; te
     { title: "Quién organiza el reto", text: ["La última dieta es un reto de JuFit, el proyecto de Julieta Tejería."], pending: "titular o razón social, país y correo de contacto" },
     { title: "Qué incluye", text: [
       `El reto dura 5 días, del ${event.dates} de 2027, y es 100% online.`,
-      "Tu inscripción incluye el grupo del reto, los audios de Juli, la meditación con la coach y el webinar en vivo del domingo 17 de enero.",
+      "Tu inscripción incluye la guía de 5 días con ejercicios prácticos, la carta de renuncia, la carta a la mujer que vas a ser, el mapa personal, la meditación guiada, la rutina de 10 minutos, el encuentro en directo del domingo 17 de enero, el grupo de WhatsApp y, como bonus, el workbook para 2027.",
       "Si por fuerza mayor hay que cambiar una fecha o una actividad, te avisamos por los canales del reto.",
     ] },
     { title: "Precio y pago", text: [`La inscripción cuesta ${event.price} por persona y se paga una sola vez.`, "Tu banco o tu medio de pago puede sumar impuestos o cargos por cambio de moneda, que no dependen de nosotras."] },
@@ -154,6 +160,6 @@ export const terms: { title: string; lead: string; sections: { title: string; te
     ] },
     { title: "Uso del contenido", text: ["Los audios, videos y materiales son para tu uso personal. No se pueden compartir, revender ni publicar sin permiso por escrito."] },
     { title: "Convivencia en el grupo", text: ["El grupo es un espacio de respeto. Podemos retirar a quien agreda a otras participantes, haga publicidad o comparta fuera lo que otras cuentan ahí."] },
-    { title: "Tus datos", text: ["Usamos tus datos para gestionar tu inscripción, darte acceso y comunicarnos contigo sobre el reto. No los vendemos."], pending: "correo para pedir la corrección o el borrado de datos" },
+    { title: "Tus datos", text: ["Usamos tus datos para gestionar tu inscripción, darte acceso, preparar tu mapa personal y comunicarnos contigo sobre el reto. No los vendemos."], pending: "qué datos se piden para el mapa personal, y un correo para pedir su corrección o borrado" },
   ],
 };
