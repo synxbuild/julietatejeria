@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import { Measure } from "@/components/measure";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
@@ -18,7 +19,7 @@ export const viewport: Viewport = { themeColor: "#F7DCE6" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable}`}>
-      <body><Measure />{children}</body>
+      <body><Measure />{children}<SmoothScroll /></body>
     </html>
   );
 }
